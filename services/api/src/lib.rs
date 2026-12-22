@@ -3,13 +3,25 @@ pub mod routes;
 pub mod state;
 
 use axum::{http::Method, routing::get, Router};
-use tower_http::{cors::{Any, CorsLayer}, trace::TraceLayer};
+use tower_http::{
+    cors::{Any, CorsLayer},
+    trace::TraceLayer,
+};
 
-use crate::{routes::health::{health, readiness}, state::AppState};
+use crate::{
+    routes::health::{health, readiness},
+    state::AppState,
+};
 
 pub fn build_app(state: AppState) -> Router {
     let cors = CorsLayer::new()
-        .allow_methods([Method::GET, Method::POST, Method::PATCH, Method::DELETE, Method::OPTIONS])
+        .allow_methods([
+            Method::GET,
+            Method::POST,
+            Method::PATCH,
+            Method::DELETE,
+            Method::OPTIONS,
+        ])
         .allow_origin(Any)
         .allow_headers(Any);
 
@@ -32,9 +44,15 @@ mod tests {
     #[tokio::test]
     async fn health_endpoint_returns_ok() {
         let app = build_app(AppState { database: None });
-        let response = app.oneshot(
-            Request::builder().uri("/healthz").body(Body::empty()).unwrap()
-        ).await.unwrap();
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .uri("/healthz")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
 
         assert_eq!(response.status(), axum::http::StatusCode::OK);
         let body = response.into_body().collect().await.unwrap().to_bytes();
@@ -46,10 +64,19 @@ mod tests {
     #[tokio::test]
     async fn readiness_is_degraded_without_database() {
         let app = build_app(AppState { database: None });
-        let response = app.oneshot(
-            Request::builder().uri("/readyz").body(Body::empty()).unwrap()
-        ).await.unwrap();
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .uri("/readyz")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
 
-        assert_eq!(response.status(), axum::http::StatusCode::SERVICE_UNAVAILABLE);
+        assert_eq!(
+            response.status(),
+            axum::http::StatusCode::SERVICE_UNAVAILABLE
+        );
     }
 }
