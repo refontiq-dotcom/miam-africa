@@ -13,13 +13,14 @@ La feuille de route est progressive. Chaque phase doit être démontrée et test
 - [ ] Définir les conventions de nommage, commits et PR
 
 ## Phase 1 — Socle technique
-- [ ] Créer le monorepo (web, mobile, API Rust, infra)
-- [ ] Initialiser Axum, configuration, health check et OpenAPI
-- [ ] Configurer SQLx et migrations PostgreSQL
+- [x] Initialiser le workspace Cargo et le service API Rust/Axum
+- [x] Ajouter configuration, journalisation, arrêt gracieux et endpoints health/readiness
+- [x] Préparer SQLx et la première migration PostgreSQL
+- [x] Ajouter Dockerfile et CI Rust (format, Clippy, tests)
+- [ ] Créer les applications web et mobile dans le monorepo
 - [ ] Connecter Supabase Auth et Storage de manière sécurisée
 - [ ] Créer les environnements local et staging
-- [ ] Ajouter CI : format, lint, tests et builds
-- [ ] Définir les contrats d'erreurs et de pagination
+- [ ] Ajouter OpenAPI et définir les contrats d'erreurs et de pagination
 
 ## Phase 2 — Catalogue de recettes
 - [ ] Modèle de catégories, recettes, ingrédients, étapes et médias
