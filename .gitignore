@@ -1,0 +1,33 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Rust build artifacts
+/target
+**/target
+
+# Node / Expo / Next.js
+node_modules/
+.next/
+out/
+.expo/
+.expo-shared/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
