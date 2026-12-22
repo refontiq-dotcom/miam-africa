@@ -5,10 +5,9 @@
 *.pem
 *.key
 
-# Rust
+# Rust build artifacts
 /target
 **/target
-Cargo.lock
 
 # Node / Expo / Next.js
 node_modules/
