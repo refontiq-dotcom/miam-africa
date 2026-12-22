@@ -2,48 +2,44 @@
 
 **Cuisinons l’Afrique ensemble !**
 
-Miam Africa est une plateforme culinaire dédiée à la découverte, à la transmission et au partage des cuisines africaines, avec un ancrage initial en Côte d’Ivoire et une ambition panafricaine.
+Miam Africa est une plateforme dédiée aux recettes africaines, à la transmission du patrimoine culinaire et au partage entre passionnés. Le projet démarre en Côte d’Ivoire avec une ambition panafricaine.
 
-Le projet vise Android, iOS et le Web. Il reconstruit les usages essentiels de l’application Ivoire Bouffe — découverte de recettes, catégories, recherche, favoris et contributions de la communauté — dans une expérience moderne, accessible et évolutive.
+## Applications et technologies
 
-## Vision produit
+- **API :** Rust, Axum, SQLx
+- **Base de données :** PostgreSQL, gérée via Supabase
+- **Web :** Next.js et TypeScript
+- **Mobile :** React Native et Expo
+- **API hosting :** Render
+- **Web hosting :** Vercel
 
-- Rendre les recettes africaines faciles à découvrir, comprendre et cuisiner.
-- Préserver et transmettre les savoir-faire culinaires.
-- Permettre aux cuisiniers et passionnés de publier leurs recettes.
-- Construire une communauté fiable autour de contenus modérés et de qualité.
-- Concevoir une plateforme multilingue, mobile-first et adaptée aux usages et budgets locaux.
+## Démarrage du backend
 
-## Plateformes
-
-- Android et iOS : React Native avec Expo.
-- Web : Next.js et TypeScript.
-- API métier : Rust avec Axum.
-- Données : PostgreSQL, avec Supabase pour les services managés retenus (base, authentification et stockage).
+Voir [services/api/README.md](services/api/README.md) pour lancer l’API Rust, ses endpoints de santé et les vérifications locales.
 
 ## Documentation
 
-- [Cahier des charges fonctionnel](docs/PRODUCT_SPEC.md)
-- [Architecture technique](docs/ARCHITECTURE.md)
+- [Spécification produit](docs/PRODUCT_SPEC.md)
+- [Architecture](docs/ARCHITECTURE.md)
 - [Feuille de route](docs/ROADMAP.md)
-- [Guide de contribution](CONTRIBUTING.md)
+- [Contribution](CONTRIBUTING.md)
 
-## Principes de développement
+## Principes
 
-1. Préserver les fonctionnalités métier validées avant d’ajouter des nouveautés.
-2. Privilégier une interface simple, visuelle et compréhensible par tous.
-3. Séparer clairement l’API métier Rust des clients Web et mobiles.
-4. Protéger les données personnelles et modérer les contenus communautaires.
-5. Livrer par étapes testées, documentées et réversibles.
+- Préserver les fonctionnalités validées et livrer progressivement.
+- Garder une expérience visuelle simple, chaleureuse et accessible.
+- Centraliser les règles métier et les autorisations dans l’API.
+- Respecter les droits sur les recettes, textes et médias.
+- Tester chaque évolution avant sa mise en production.
 
-## Statut
+## État du projet
 
-**Phase : cadrage et fondations.** Les spécifications sont en cours de formalisation. Les fonctionnalités, règles métier et choix techniques restent soumis à validation avant leur implémentation.
+Les fondations documentaires et le premier socle de l’API Rust sont en cours de construction sur `develop`. Les clients web et mobile seront ajoutés par étapes.
 
-## Langues initiales
+## Langues
 
-Français d’abord, anglais ensuite. Les langues africaines pourront être ajoutées progressivement après définition des contenus et des besoins de traduction.
+Français en premier, anglais ensuite, puis langues africaines selon les besoins.
 
 ---
 
-© Miam Africa — Projet en construction.
+© Miam Africa
