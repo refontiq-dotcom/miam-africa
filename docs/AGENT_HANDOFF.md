@@ -52,7 +52,7 @@ Ne pas remplacer Rust par un autre backend, ni transformer le projet en microser
 - La PR #1 `develop → main` a été fusionnée avec succès le 22 décembre 2026.
 - Commit de fusion squash sur `main` : `e9470dfb428f503bc2d0465b1efd5b30cc604908`.
 - `main` contient la documentation de cadrage, les instructions agents et le socle Rust.
-- La synchronisation de l'historique entre `main` et `develop` reste à effectuer proprement ; comparer les branches avant toute future PR de livraison.
+- L'historique est maintenant synchronisé : `develop` contient `main` comme ancêtre commun. `develop` porte en plus le commit de mise à jour de cette passation.
 - Ne jamais pousser directement sur `main`.
 - À la dernière vérification, GitHub indiquait les deux branches comme non protégées. L'activation de la protection n'a pas pu être effectuée avec l'accès GitHub disponible.
 
@@ -87,16 +87,15 @@ Cela valide le socle Rust et ses tests actuels, pas l'ensemble du produit.
 - Pas d'OpenAPI généré, ni de contrat API complet.
 - Pas de déploiement Render ou Vercel.
 - Pas d'inventaire fonctionnel définitif de l'APK d'origine ni validation des droits de ses médias.
-- Protection de branche/règleset GitHub non confirmée et non activée.
+- Protection de branche/règleset GitHub non activée : les branches `main` et `develop` sont toujours signalées `protected: false`.
 
 ## 5. Prochaines priorités
 
 ### Priorité 0 — Terminer l'hygiène GitHub
 
-1. Synchroniser l'historique de `develop` avec le commit squash de `main` sans écraser de commits.
-2. Vérifier par comparaison que les branches sont correctement alignées.
-3. Activer une règle de protection sur `main` : PR obligatoire, CI requise, interdiction de force-push et de suppression.
-4. Vérifier si `develop` doit aussi avoir une règle adaptée à l'équipe.
+1. Activer une règle de protection sur `main` : PR obligatoire, CI requise, interdiction de force-push et de suppression.
+2. Vérifier si `develop` doit aussi avoir une règle adaptée à l'équipe.
+3. Avant chaque future PR, vérifier que `develop` est à jour avec `main` et que la CI est verte.
 
 ### Priorité 1 — Finir le contrat backend
 
