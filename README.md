@@ -17,7 +17,13 @@ Miam Africa est une plateforme dédiée aux recettes africaines, à la transmiss
 
 Voir [services/api/README.md](services/api/README.md) pour lancer l’API Rust, ses endpoints de santé et les vérifications locales.
 
-## Documentation
+## Documentation et passation
+
+- [Instructions pour les agents IA](AGENTS.md)
+- [Passation de projet et prochaines tâches](docs/AGENT_HANDOFF.md)
+- [Journal des décisions](docs/DECISIONS.md)
+
+## Documentation produit et technique
 
 - [Spécification produit](docs/PRODUCT_SPEC.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -34,7 +40,7 @@ Voir [services/api/README.md](services/api/README.md) pour lancer l’API Rust, 
 
 ## État du projet
 
-Les fondations documentaires et le premier socle de l’API Rust sont en cours de construction sur `develop`. Les clients web et mobile seront ajoutés par étapes.
+Les fondations documentaires et le premier socle de l’API Rust sont présents sur `develop`. La CI Rust valide le formatage, Clippy et les tests. Les clients web et mobile, la connexion à un projet Supabase réel et les déploiements restent à réaliser. Consultez `docs/AGENT_HANDOFF.md` pour l’état vérifié et la prochaine tâche.
 
 ## Langues
 
