@@ -7,6 +7,7 @@ Ce document permet à un nouvel agent IA de reprendre le projet sans historique 
 - **Décisionnaire produit :** le propriétaire du dépôt
 - **Rôle attendu de l'agent :** architecte/exécutant technique ; proposer les choix, réaliser les tâches validées, tester et documenter.
 - **Langue de coordination et documentation :** français.
+- **Dernière mise à jour :** 22 décembre 2026.
 
 ## 1. Lire dans cet ordre
 
@@ -47,12 +48,13 @@ Ne pas remplacer Rust par un autre backend, ni transformer le projet en microser
 
 ### Dépôt et branches
 
-- Dépôt GitHub créé : `refontiq-dotcom/miam-africa`.
-- `main` contient le README de départ.
-- `develop` contient la documentation de cadrage et le premier socle Rust.
-- Une Pull Request de fondation `develop → main` est préparée : https://github.com/refontiq-dotcom/miam-africa/pull/1.
-- Ne pas supposer que la PR est fusionnée : vérifier son état sur GitHub avant de commencer.
-- Ne pas pousser directement sur `main`.
+- Dépôt GitHub : `refontiq-dotcom/miam-africa`.
+- La PR #1 `develop → main` a été fusionnée avec succès le 22 décembre 2026.
+- Commit de fusion squash sur `main` : `e9470dfb428f503bc2d0465b1efd5b30cc604908`.
+- `main` contient la documentation de cadrage, les instructions agents et le socle Rust.
+- La synchronisation de l'historique entre `main` et `develop` reste à effectuer proprement ; comparer les branches avant toute future PR de livraison.
+- Ne jamais pousser directement sur `main`.
+- À la dernière vérification, GitHub indiquait les deux branches comme non protégées. L'activation de la protection n'a pas pu être effectuée avec l'accès GitHub disponible.
 
 ### Ce qui existe dans le code
 
@@ -69,7 +71,7 @@ Ne pas remplacer Rust par un autre backend, ni transformer le projet en microser
 
 ### Validation observée
 
-Le workflow CI sur le commit de tête `bb6acf94ac7fa163fb5d1a4e3873aa7caa7386b4` a terminé avec succès :
+Le workflow CI du commit de tête de la PR #1 a terminé avec succès avant fusion :
 - `cargo fmt --all -- --check`
 - `cargo clippy --workspace --all-targets -- -D warnings`
 - `cargo test --workspace`
@@ -85,18 +87,19 @@ Cela valide le socle Rust et ses tests actuels, pas l'ensemble du produit.
 - Pas d'OpenAPI généré, ni de contrat API complet.
 - Pas de déploiement Render ou Vercel.
 - Pas d'inventaire fonctionnel définitif de l'APK d'origine ni validation des droits de ses médias.
-- Pas de protection de branche/règleset GitHub confirmée.
+- Protection de branche/règleset GitHub non confirmée et non activée.
 
-## 5. Priorités recommandées
+## 5. Prochaines priorités
 
-### Priorité 0 — Stabiliser la passation
-1. Vérifier PR #1 et son statut CI.
-2. Après revue et approbation du propriétaire, fusionner la fondation dans `main`.
-3. Synchroniser `develop` avec `main`.
-4. Configurer une règle de protection pour `main` : PR obligatoire, CI requise, pas de force-push ni suppression.
-5. Vérifier si `develop` doit aussi avoir une règle adaptée à l'équipe.
+### Priorité 0 — Terminer l'hygiène GitHub
+
+1. Synchroniser l'historique de `develop` avec le commit squash de `main` sans écraser de commits.
+2. Vérifier par comparaison que les branches sont correctement alignées.
+3. Activer une règle de protection sur `main` : PR obligatoire, CI requise, interdiction de force-push et de suppression.
+4. Vérifier si `develop` doit aussi avoir une règle adaptée à l'équipe.
 
 ### Priorité 1 — Finir le contrat backend
+
 1. Relire la migration initiale et comparer au cahier des charges.
 2. Ajouter les tables manquantes nécessaires au MVP (rôles, traductions si retenues, soumissions, modération, signalements).
 3. Définir erreurs API, pagination, validation et conventions de réponse.
@@ -104,6 +107,7 @@ Cela valide le socle Rust et ses tests actuels, pas l'ensemble du produit.
 5. Préparer le mécanisme de vérification JWT Supabase sans exposer de secrets.
 
 ### Priorité 2 — Base et catalogue
+
 1. Obtenir l'accès au projet Supabase choisi par le propriétaire.
 2. Configurer les environnements local et staging avec secrets hors Git.
 3. Appliquer et vérifier les migrations en staging.
@@ -111,6 +115,7 @@ Cela valide le socle Rust et ses tests actuels, pas l'ensemble du produit.
 5. Ajouter données de démonstration uniquement si elles sont clairement fictives et identifiées comme telles.
 
 ### Priorité 3 — Clients
+
 1. Initialiser Next.js et Expo dans `apps/web` et `apps/mobile`.
 2. Mettre en place le système visuel de Miam Africa.
 3. Construire accueil, catégories, recherche et fiche recette en consommant l'API.
