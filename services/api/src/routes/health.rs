@@ -10,7 +10,10 @@ pub struct HealthResponse {
 }
 
 pub async fn health() -> Json<HealthResponse> {
-    Json(HealthResponse { status: "ok", service: "miam-africa-api" })
+    Json(HealthResponse {
+        status: "ok",
+        service: "miam-africa-api",
+    })
 }
 
 pub async fn readiness(
@@ -37,5 +40,8 @@ pub async fn readiness(
         ));
     }
 
-    Ok(Json(HealthResponse { status: "ready", service: "miam-africa-api" }))
+    Ok(Json(HealthResponse {
+        status: "ready",
+        service: "miam-africa-api",
+    }))
 }
